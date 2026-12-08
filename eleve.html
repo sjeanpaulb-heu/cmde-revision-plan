@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMDE · Révision Bloc 1 · Plan stratégique marketing digital</title>
+<style>
+:root{--navy:#10204a;--navy2:#1b2f66;--blue:#1f4fd1;--orange:#f26a1b;--ink:#0d1530;--paper:#fff;--soft:#eef2fb;--green:#12a150;--red:#d93838;--grey:#5b6478}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050b1c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:fixed;left:0;right:0;top:0;bottom:52px;display:flex;align-items:center;justify-content:center}
+.slide{width:min(100vw,calc((100vh - 52px)*16/9));aspect-ratio:16/9;background:var(--paper);position:relative;overflow:hidden;container-type:inline-size}
+.slide.dark{background:var(--navy);color:#fff}
+.slide.or{background:var(--orange);color:#fff}
+.slide.qd{background:#f6f8fd}
+.stitle{position:absolute;left:4%;top:7%;right:20%;font-size:3.5cqw;font-weight:800;line-height:1.08;padding-left:1.3cqw;border-left:.7cqw solid var(--orange)}
+.or .stitle{border-color:#fff}
+.stitle small{display:block;font-size:1.55cqw;font-weight:500;font-style:italic;color:var(--grey);margin-top:.6cqw}
+.dark .stitle small,.or .stitle small{color:#dfe6fb}
+.logo{position:absolute;z-index:5;right:3.2%;top:6%;height:4.4cqw;display:flex;align-items:center;cursor:default;-webkit-touch-callout:none;touch-action:none}
+.dark .logo,.or .logo{background:#fff;padding:.5cqw .9cqw;border-radius:.6cqw}
+.wm{font-weight:900;letter-spacing:.1em;font-size:2.1cqw;color:var(--navy);border:.25cqw solid var(--navy);padding:.15cqw .8cqw;border-radius:.4cqw}
+.body{position:absolute;left:4%;right:4%;top:23%;bottom:12%;display:flex;flex-direction:column;gap:1.3cqw;justify-content:center}
+.body.tall{bottom:17%}
+.body.dense{top:28%;bottom:13%;justify-content:flex-start;gap:1.1cqw}
+.dense .row3,.dense .row2{gap:1.1cqw}
+.dense .c{padding:1cqw 1.3cqw}.dense .c h3{font-size:1.75cqw;margin-bottom:.35cqw}.dense .c p{font-size:1.35cqw}.dense .c .qt{font-size:1.25cqw;margin-top:.45cqw}
+.foot{position:absolute;left:4%;right:4%;bottom:3.4%;font-size:1.45cqw;color:var(--grey);border-top:.15cqw solid #dfe4f0;padding-top:.8cqw;line-height:1.4}
+.foot.sm{font-size:1.15cqw}
+.foot a{color:inherit;text-decoration:underline}
+.dark .foot{color:#c9d2f0;border-color:#2b3b72}.or .foot{color:#fff;border-color:rgba(255,255,255,.5)}
+.dark .foot a{color:#ffb98f}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1.3cqw}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3cqw}
+.c{background:var(--soft);border-radius:1cqw;padding:1.3cqw 1.6cqw}
+.dark .c{background:var(--navy2)}
+.c h3{margin:0 0 .5cqw;font-size:2cqw;line-height:1.15}
+.c p{margin:0;font-size:1.55cqw;line-height:1.35}
+.c .qt{display:block;margin-top:.7cqw;font-style:italic;font-size:1.45cqw;opacity:.9}
+.c.dark{background:var(--navy);color:#fff}.c.or{background:var(--orange);color:#fff}.c.blue{background:var(--blue);color:#fff}
+.c.line{background:none;border:.2cqw solid #d5dcef}
+.dark .c.line{border-color:#2b3b72}
+.c a{color:inherit}
+.fact h3{font-size:3cqw;color:var(--orange)}
+.dark .fact h3{color:#ffb98f}
+.qf{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 8%}
+.qf .tag{color:var(--orange);font-weight:800;letter-spacing:.14em;font-size:1.5cqw;margin-bottom:1.6cqw}
+.or .qf .tag{color:var(--navy)}
+.qf h2{font-size:5cqw;line-height:1.07;margin:0;font-weight:900}
+.qf p{font-size:2cqw;color:#c9d2f0;margin:2.2cqw 0 0}
+.or .qf p{color:#fff}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 8%}
+.cover .kick{font-size:1.6cqw;font-weight:800;letter-spacing:.14em;color:var(--orange);margin:0 0 1.4cqw}
+.cover h1{font-size:6cqw;line-height:1.03;margin:0;font-weight:900}
+.cover h1 em{font-style:normal;color:var(--orange)}
+.cover p{font-size:2.1cqw;margin:1.6cqw 0 0;color:#c9d2f0}
+.cover .badge{margin-top:2.4cqw;display:inline-block;align-self:flex-start;background:var(--orange);color:#fff;font-weight:800;padding:.7cqw 1.4cqw;border-radius:.6cqw;font-size:1.5cqw}
+.gdpr{position:absolute;left:8%;right:8%;bottom:3%;font-size:1.05cqw;color:#9fb0e0;line-height:1.35}
+.big{font-size:2.4cqw;font-weight:800;line-height:1.3}
+.big em{font-style:normal;color:var(--orange)}
+.dark .big em{color:#ffb98f}
+.steps{display:flex;flex-direction:column;gap:.9cqw}
+.steps .s{display:grid;grid-template-columns:13cqw 1fr;gap:1.2cqw;align-items:center}
+.steps .s .t{background:var(--navy);color:#fff;font-weight:900;border-radius:.6cqw;text-align:center;padding:.6cqw .4cqw;font-size:1.6cqw}
+.dark .steps .s .t{background:var(--orange)}
+.steps .s .x{font-size:1.9cqw;line-height:1.3}
+.btnrow{margin:0;display:flex;gap:1cqw;flex-wrap:wrap;align-items:center}
+.slidebtn{font-size:1.5cqw;padding:.5cqw 1.2cqw;border-radius:.6cqw;border:0;background:var(--orange);color:#fff;font-weight:800;cursor:pointer}
+.slidebtn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 .2cqw var(--navy)}
+/* votes */
+.seg{display:grid;gap:1cqw}
+.seg .k{background:var(--navy2);color:#fff;border-radius:1cqw;padding:1.1cqw;text-align:center;transition:all .4s}
+.seg .k b{display:block;font-size:3cqw;color:var(--orange)}
+.seg .k span{font-size:1.6cqw;display:block;min-height:3.8cqw;line-height:1.25}
+.seg .k .cnt{font-size:3.2cqw;font-weight:900;margin-top:.5cqw}
+.seg .k .bt{display:flex;gap:.6cqw;justify-content:center;margin-top:.5cqw}
+.seg .k .bt button{font-size:1.6cqw;width:3.4cqw;height:3.4cqw;border-radius:50%;border:0;background:#fff;color:var(--navy);font-weight:900;cursor:pointer}
+.segw.rev .k.ans{background:var(--green);transform:scale(1.04)}.segw.rev .k.ans b{color:#fff}
+.segw.rev .k:not(.ans){opacity:.45}
+.segx{display:none;margin-top:1.2cqw;background:#fff;color:var(--ink);border-radius:1cqw;padding:1.1cqw 1.5cqw;font-size:1.75cqw;line-height:1.4}
+.segx b{color:var(--orange)}
+.segw.rev .segx{display:block;animation:rise .5s both}
+.vq{font-size:2.6cqw;font-weight:800;margin-bottom:1.2cqw}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-3deg)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(1.5cqw)}to{opacity:1;transform:none}}
+.body>*{animation:rise .45s both}.body>*:nth-child(2){animation-delay:.12s}.body>*:nth-child(3){animation-delay:.24s}
+/* question slides */
+.qd-top{position:absolute;left:0;right:0;top:0;height:17%;background:var(--navy);color:#fff;display:flex;align-items:center;gap:2cqw;padding:0 4%}
+.qd-tag{font-size:1.4cqw;font-weight:800;letter-spacing:.14em;color:var(--orange)}
+.qd-name{font-size:4cqw;font-weight:900;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.qd-name.spin{color:#9fb0e0}
+.qd-name.idle{font-size:1.9cqw;font-weight:700;color:#c9d2f0}
+.qd-btns{display:flex;gap:.8cqw}
+.qd-btns button{font-size:1.4cqw;padding:.6cqw 1.1cqw;border-radius:.6cqw;border:0;background:#fff;color:var(--navy);font-weight:800;cursor:pointer}
+.qd-btns button.pl{color:var(--green);box-shadow:inset 0 0 0 .2cqw var(--green)}
+.qd-body{position:absolute;left:5%;right:5%;top:23%;bottom:6%;display:flex;flex-direction:column;gap:1.6cqw}
+.qd-lvl{display:inline-block;align-self:flex-start;background:var(--orange);color:#fff;font-weight:900;letter-spacing:.1em;font-size:1.35cqw;padding:.4cqw 1cqw;border-radius:.5cqw}
+.qd-lvl.bonus{background:var(--navy)}
+.qd-body h2{font-size:3cqw;line-height:1.22;margin:0}
+.qd-help{font-size:1.55cqw;color:var(--grey);margin:0;line-height:1.4}
+.qd-help b{color:var(--ink)}
+.qd .logo{top:auto;bottom:7.5%;right:2.5%}
+.ckb{position:absolute;left:0;right:0;top:0;height:4.6%;display:flex;align-items:center;justify-content:center;gap:1cqw;font-size:1.35cqw;font-weight:900;color:#fff;z-index:4;letter-spacing:.03em;background:var(--orange)}
+.ckb.nb{background:var(--blue);cursor:pointer}.ckb.send{background:var(--green);cursor:pointer}
+.or .ckb.vote{background:var(--navy)}
+.qd .ckb{top:auto;bottom:0}
+.src{font-size:1.25cqw;line-height:1.45;columns:2;column-gap:3cqw}.src p{margin:0 0 .6cqw;break-inside:avoid}
+.src a{color:var(--blue)}
+.lk{list-style:none;margin:.4cqw 0 0;padding:0;display:flex;flex-direction:column;gap:.55cqw}
+.lk li{font-size:1.55cqw;line-height:1.3}
+.lk a{color:var(--blue);font-weight:700}
+/* chrome */
+#ctl{position:fixed;left:0;right:0;bottom:0;height:52px;background:#0b1430;display:flex;align-items:center;gap:.4rem;padding:0 .6rem;color:#c9d2f0;font-size:.85rem;z-index:20}
+#ctl button{background:#1b2a57;color:#fff;border:0;border-radius:8px;padding:.45rem .75rem;font:inherit;cursor:pointer}
+#ctl button.p{background:var(--orange)}
+#ctl .sp{flex:1}
+#cd{position:fixed;top:12px;right:14px;z-index:25;background:var(--orange);color:#fff;font-weight:900;font-size:1.6rem;padding:.3rem .8rem;border-radius:10px;display:none;cursor:pointer}
+#cd.end{background:var(--red);animation:bl 1s infinite}@keyframes bl{50%{opacity:.4}}
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-180%);background:var(--green);color:#fff;font-weight:800;padding:.6rem 1.1rem;border-radius:12px;z-index:70;transition:transform .35s;font-size:1.05rem;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast.on{transform:translate(-50%,0)}
+.cf{position:fixed;z-index:80;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:cf 1.4s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (max-width:700px){#ctl{font-size:.75rem}#ctl .hide-m{display:none}}
+#jmp{background:var(--orange);color:#fff;font-weight:900;border-radius:8px;padding:0 .5rem;margin-left:.3rem}
+#jmp:empty{display:none}
+#nav{position:fixed;inset:0;z-index:60;background:rgba(5,11,28,.96);display:none;flex-direction:column;color:#fff}
+#nav .nh{display:flex;gap:1rem;align-items:center;padding:.8rem 1.2rem;border-bottom:1px solid #2b3b72;flex-wrap:wrap}
+#nav .nh b{font-size:1.2rem}#nav .nh span{flex:1;color:#9fb0e0;font-size:.85rem}
+#nav .nh button{background:#1b2a57;color:#fff;border:0;border-radius:8px;padding:.4rem .8rem;font:inherit;cursor:pointer}
+#nav .ng{flex:1;overflow:auto;padding:1rem 1.2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem;align-content:start}
+#nav .ng button{position:relative;display:flex;gap:.6rem;align-items:flex-start;text-align:left;background:#fff;color:var(--navy);border:0;border-radius:10px;padding:.6rem .7rem;font:inherit;font-size:.85rem;line-height:1.25;cursor:pointer;min-height:58px;border-left:6px solid #c9d2ea}
+#nav .ng button.dark{border-left-color:var(--navy2)}#nav .ng button.or{border-left-color:var(--orange)}
+#nav .ng button.it{background:#e9edf8;color:#56607a}
+#nav .ng button.on{outline:3px solid var(--orange)}
+#nav .ng button i{font-style:normal;font-weight:900;color:var(--orange);min-width:1.8rem}
+#nav .ng button em{position:absolute;right:.5rem;bottom:.35rem;font-style:normal}
+/* carnet et panneau enseignant */
+.ov{position:fixed;inset:0;background:#f3f5fb;z-index:45;display:none;overflow:auto;color:var(--ink)}
+.ov .in{max-width:880px;margin:0 auto;padding:1rem 1rem 5rem}
+.ov .hd{position:sticky;top:0;background:var(--navy);color:#fff;padding:.7rem 1rem;display:flex;gap:.6rem;align-items:center;z-index:2;flex-wrap:wrap}
+.ov .hd h2{margin:0;font-size:1.1rem;flex:1}
+.ov button{border:0;border-radius:9px;padding:.55rem .9rem;font:inherit;font-weight:800;cursor:pointer}
+.ov .sec{background:#fff;border-radius:14px;padding:1rem 1.1rem;margin:.9rem 0;border-left:6px solid var(--orange)}
+.ov .sec h3{margin:0 0 .4rem;font-size:1.05rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.ov .sec h3 b{background:var(--orange);color:#fff;border-radius:8px;padding:.1rem .5rem}
+.ov .sec .q{margin:0 0 .5rem;color:#444;line-height:1.4;font-size:.95rem}
+.ov label{display:block;font-weight:700;margin:.55rem 0 .25rem;font-size:.95rem}
+.ov input,.ov select,.ov textarea{width:100%;border:1px solid #c9d2ea;border-radius:9px;padding:.55rem .6rem;font:inherit;background:#fff}
+.ov textarea{min-height:90px}
+.ov .act{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.ov .rgpd{font-size:.82rem;color:#555;background:#fff;border-radius:10px;padding:.6rem .8rem;line-height:1.4}
+.ov .ok{color:var(--green);font-weight:800}
+.ov .mini{padding:.3rem .6rem;font-size:.8rem;background:#e7ecf8;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.chips button{background:#e7f7ee;color:#0b5a2f;padding:.35rem .7rem;font-size:.85rem}
+.chips button.off{background:#eee;color:#888;text-decoration:line-through}
+.chips button small{font-weight:600;opacity:.7;margin-left:.3rem}
+#pdfz{position:fixed;left:-9999px;top:0;width:740px;background:#fff;color:#111;padding:24px;font-family:Arial,sans-serif;font-size:13px}
+#pdfz h1{font-size:18px;margin:0 0 6px}#pdfz h3{font-size:14px;margin:14px 0 4px;color:#10204a}#pdfz p{margin:2px 0;white-space:pre-wrap}
+/* cockpit prof (tiroir en haut) */
+#tpTab{position:fixed;top:8px;left:10px;z-index:30;background:#1b2a57;color:#fff;border:0;border-radius:8px;padding:.35rem .7rem;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;opacity:.45}
+#tpTab:hover,#tpTab:focus{opacity:1}
+#tp.ov{display:block;bottom:auto;max-height:84vh;z-index:50;transform:translateY(-105%);visibility:hidden;transition:transform .3s,visibility 0s .3s;box-shadow:0 12px 34px rgba(0,0,0,.45);border-bottom:4px solid var(--orange)}
+#tp.ov.on{transform:none;visibility:visible;transition:transform .3s}
+#tp .in{max-width:1100px;padding-bottom:1.2rem}
+#tp .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 .9rem}
+#tp .gnv{min-width:1.6rem;text-align:center;font-size:1.1rem}
+@media (max-width:760px){#tp .grid{grid-template-columns:1fr}}
+.gn{display:inline-flex;align-items:center;gap:.35cqw}
+.gn b{min-width:1.8cqw;text-align:center;font-size:1.6cqw;color:#fff}
+.qd-btns .gn button{padding:.6cqw .8cqw}
+.pkn{font-size:2.2cqw;font-weight:900;color:#ffb98f}
+/* roue de la fortune et tirage de groupe */
+#wh{position:fixed;inset:0;z-index:65;background:rgba(5,11,28,.96);display:none;color:#fff}
+#wh.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:4.5rem 2vw 2vh}
+#wh .whh{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:1rem;padding:.8rem 1.2rem}
+#wh .whh b{flex:1;font-size:1.1rem;letter-spacing:.12em;color:var(--orange)}
+#wh button{border:0;border-radius:10px;padding:.6rem 1.1rem;font:inherit;font-weight:800;cursor:pointer;background:#1b2a57;color:#fff;font-size:1rem}
+#wh button.p{background:var(--orange)}#wh button.pl{background:var(--green)}
+#whW{position:relative;width:min(58vh,82vw);height:min(58vh,82vw)}
+#whW canvas{width:100%;height:100%;display:block}
+#whW .ptr{position:absolute;left:50%;top:-1.4vh;transform:translateX(-50%);width:0;height:0;border-left:2.4vh solid transparent;border-right:2.4vh solid transparent;border-top:4.8vh solid #ffd400;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.whn{font-size:min(8vw,10vh);font-weight:900;line-height:1.1;text-align:center;min-height:1.15em;color:#9fb0e0;max-width:94vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.whn.win{color:#fff;animation:pop .45s both}
+.whg{display:none;flex-wrap:wrap;justify-content:center;gap:2.4vh 2vw;max-width:94vw}
+.whg div{background:var(--navy2);border-radius:18px;padding:2.4vh 3vw;font-size:min(6vw,8vh);font-weight:900;color:#9fb0e0;min-width:24vw;text-align:center}
+.whg div.win{background:var(--orange);color:#fff;animation:pop .4s both}
+.wha{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+#wh.grp #whW,#wh.grp .whn{display:none}#wh.grp .whg{display:flex}
+/* batterie */
+.batt{position:relative;display:flex;gap:.7cqw;border:.5cqw solid #fff;border-radius:1.8cqw;padding:.7cqw;height:14cqw;margin-right:2cqw;flex:1}
+.batt::after{content:'';position:absolute;right:-2cqw;top:32%;height:36%;width:1.3cqw;background:#fff;border-radius:0 .6cqw .6cqw 0}
+.cell{flex:1;border-radius:1cqw;background:#1e2d5e;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:.6cqw;color:#8a9bd0;gap:.4cqw;min-width:0}
+.cell b{font-size:1.55cqw;line-height:1.15}.cell span{font-size:1.15cqw;font-weight:700;line-height:1.2}
+.cell.full{background:#12a150;color:#fff}
+.cell.chg{background:var(--orange);color:#fff;animation:chg 1.3s ease-in-out infinite}
+.cell.rev{color:#fff;background:repeating-linear-gradient(-45deg,#12a150 0 1.2cqw,#1bc265 1.2cqw 2.4cqw);background-size:340% 100%;animation:stripes 2.5s linear infinite;box-shadow:inset 0 0 0 .3cqw #ffd400}
+@keyframes chg{50%{filter:brightness(1.3);box-shadow:0 0 2cqw #f26a1b}}
+@keyframes stripes{to{background-position:100% 0}}
+.battw{display:flex;align-items:center;gap:2.4cqw}
+.dense .batt{height:11cqw}
+.pct{font-size:6.5cqw;font-weight:900;color:#1bc265;line-height:1;text-align:center}.pct small{display:block;font-size:1.3cqw;color:#c9d2f0;font-weight:700;margin-top:.4cqw}
+.lgd{display:flex;gap:2.4cqw;font-size:1.45cqw;font-weight:800;color:#c9d2f0}.lgd i{display:inline-block;width:1.6cqw;height:1.6cqw;border-radius:.4cqw;vertical-align:middle;margin-right:.5cqw}
+.c.full{background:#12a150;color:#fff}
+.c ul.li{margin:.3cqw 0 0;padding-left:1.4cqw}.c ul.li li{font-size:1.28cqw;line-height:1.3;margin:.12cqw 0}
+/* images */
+.im{margin:0 0 .7cqw;position:relative;background:#fff;border-radius:.8cqw;overflow:hidden;display:flex;flex-direction:column}
+.im img{width:100%;flex:1;min-height:0;object-fit:cover;display:block}
+.im.lg img{object-fit:contain;padding:1.4cqw 2cqw}
+.im figcaption{font-size:.9cqw;color:#5b6478;padding:.25cqw .6cqw;background:#fff}
+.im .ko-t{display:none}
+.im.ko img{display:none}.im.ko .ko-t{display:flex;flex:1;align-items:center;justify-content:center;font-weight:900;font-size:2cqw;color:var(--navy);padding:1cqw;text-align:center}
+/* pas à pas */
+.ppw{display:grid;grid-template-columns:1fr 17cqw;gap:1.4cqw;height:100%}
+.ppw .im{margin:0}
+.pp{display:grid;grid-template-columns:13cqw 1fr 1fr;gap:.45cqw;align-content:center}
+.pp div{background:var(--soft);border-radius:.5cqw;padding:.55cqw .8cqw;font-size:1.3cqw;line-height:1.28}
+.pp .h{background:var(--navy);color:#fff;font-weight:800}.pp .s{background:var(--orange);color:#fff;font-weight:900}.pp .v{background:var(--green);color:#fff;font-weight:900}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw}
+.pg .c h3{display:flex;align-items:center;gap:.8cqw}
+.lt{display:inline-flex;align-items:center;justify-content:center;width:3cqw;height:3cqw;border-radius:.6cqw;background:var(--navy);color:#fff;font-size:2cqw;font-weight:900}
+.c.or .lt{background:#fff;color:var(--orange)}
+.c.dim{opacity:.55}
+.chipsrow{display:flex;gap:.8cqw;flex-wrap:wrap}.chipsrow span{background:var(--navy);color:#fff;font-weight:800;font-size:1.35cqw;padding:.5cqw 1cqw;border-radius:.6cqw}
+/* groupes de révision */
+.whr{display:none;width:100%;max-width:96vw;overflow:auto;max-height:76vh}
+#wh.rev .whr,#wh.revall .whr{display:block}
+#wh.rev #whW,#wh.rev .whn,#wh.rev .whg,#wh.revall #whW,#wh.revall .whn,#wh.revall .whg{display:none}
+.rvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(22vw,360px),1fr));gap:1.6vh 1.2vw}
+.rvc{background:#fff;color:var(--ink);border-radius:16px;padding:1.6vh 1.4vw;border-top:8px solid var(--orange)}
+.rvc .nm{font-size:min(4.4vw,5.5vh);font-weight:900;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvc .qk{display:inline-block;background:var(--orange);color:#fff;font-weight:900;border-radius:8px;padding:.15rem .55rem;margin:.6vh 0;font-size:min(1.6vw,2.2vh)}
+.rvc .qt{font-size:min(1.75vw,2.4vh);line-height:1.35;font-weight:700}
+.rvc .cs{margin-top:1vh;font-size:min(1.55vw,2.1vh);color:var(--green);font-weight:900}
+.rvc.spin .qk,.rvc.spin .qt,.rvc.spin .cs{visibility:hidden}
+.rvc:not(.spin){animation:pop .4s both}
+.rvl{color:#c9d2f0;font-size:.95rem;line-height:1.4;margin:0 0 .8rem}.rvl b{color:#ffb98f}
+.rva{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.9rem}
+.rvb{background:#fff;color:var(--ink);border-radius:14px;padding:.8rem 1rem;border-top:6px solid var(--orange);animation:pop .4s both}
+.rvb h4{margin:0 0 .4rem;color:var(--orange);font-size:1.05rem}.rvb ul{margin:0;padding-left:1.1rem}.rvb li{font-size:1rem;line-height:1.35;margin:.3rem 0}.rvb li b{color:var(--navy)}.rvb li i{color:var(--green);font-style:normal;font-weight:800;font-size:.85rem;display:block}
+.casg{display:grid;grid-template-columns:24cqw 1fr;gap:1.3cqw;height:62%}
+.casg .im{margin:0}.casg .row2{gap:1cqw}.casg .c{padding:1cqw 1.3cqw}.casg .fact h3{font-size:2.6cqw}.casg .c p{font-size:1.35cqw}
+.mp{display:grid;grid-template-columns:12cqw repeat(3,1fr);gap:.45cqw;align-content:center}
+.mp div{background:var(--soft);border-radius:.5cqw;padding:.55cqw .8cqw;font-size:1.28cqw;line-height:1.28}
+.mp .h{background:var(--navy);color:#fff;font-weight:800}.mp .s{background:var(--orange);color:#fff;font-weight:900}
+.mp .e{background:none;border:.15cqw dashed #b9c3de;min-height:5.5cqw}
+.steps.sm{gap:.55cqw}.steps.sm .s .t{font-size:1.4cqw;padding:.45cqw .4cqw}.steps.sm .s .x{font-size:1.65cqw}
+.im.dk img{background:#0d1530}
+.fill{font-size:2.1cqw!important;line-height:1.55!important}.fill b{color:var(--orange)}
+body,#stage,#ctl{-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+</style>
+</head>
+<body>
+<div id="stage"><div class="slide" id="slide"></div></div>
+<div id="cd" title="Clique pour arrêter"></div>
+<div id="toast"></div>
+<div id="ctl">
+  <button id="prev" aria-label="Slide précédente">←<span class="hide-m"> Précédent</span></button>
+  <button class="p" id="next" aria-label="Slide suivante"><span class="hide-m">Suivant </span>→</button>
+  <span id="pos" title="Toutes les slides (Tab)" style="cursor:pointer;text-decoration:underline dotted"></span><span id="jmp"></span>
+  <span class="sp"></span>
+  <button id="bNb" title="K">📓 Carnet</button>
+  <button id="bSnd" title="M">🔊</button>
+  <button id="full" class="hide-m">Plein écran</button>
+</div>
+<div id="nav"><div class="nh"><b>Aller à la slide</b><span>Clic sur une slide · ou tape son numéro + Entrée · Maj+→ / Maj+← saute les interactions · Échap pour fermer</span><button id="navX">✕</button></div><div class="ng" id="navG"></div></div>
+<div id="nb" class="ov"></div>
+<button id="tpTab" title="Cockpit prof (T)">🎛 Cockpit prof</button>
+<div id="tp" class="ov"></div>
+<div id="wh"><div class="whh"><b id="whT"></b><button id="whX">✕ Fermer (Échap)</button></div><div id="whW"><div class="ptr"></div><canvas id="whC" width="900" height="900"></canvas></div><div id="whG" class="whg"></div><div id="whRv" class="whr"></div><div id="whN" class="whn"></div><div class="wha"><button class="p" id="whR">🔁 Relancer (Entrée)</button><button class="pl" id="whB">👏 Bravo</button></div></div>
+<div id="pdfz"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOGO='<span class="logo" title="ESCE"><b class="wm">ESCE</b></span>';
+const H=(h,s)=>`<div class="stitle">${h}${s?`<small>${s}</small>`:''}</div>${LOGO}`;
+const card=(cls,h,p,q)=>`<div class="c ${cls||''}"><h3>${h}</h3>${p?`<p>${p}</p>`:''}${q?`<span class="qt">${q}</span>`:''}</div>`;
+const F=(f,cls)=>`<div class="foot ${cls||''}">${f}</div>`;
+const QF=(tag,h,p)=>`${LOGO}<div class="qf">${tag?`<div class="tag">${tag}</div>`:''}<h2>${h}</h2>${p?`<p>${p}</p>`:''}</div>`;
+const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+const CD=(m,l)=>`<button class="slidebtn" data-cd="${m}">${l||'⏱ '+m+' min'}</button>`;
+const RV=(id,l)=>`<button class="slidebtn ghost" data-rev="${id}">${l||'Révéler (R)'}</button>`;
+const STEPS=a=>`<div class="steps">${a.map(s=>`<div class="s"><div class="t">${s[0]}</div><div class="x">${s[1]}</div></div>`).join('')}</div>`;
+const DRAWCTL=(key,ghost)=>{const c=ghost?' class="slidebtn ghost"':'';return `<button${c} data-qa="wheel" data-qk="${key}">🎡 Roue</button><span class="gn"><button${c} data-gn="-1" aria-label="Un élève de moins">−</button><b class="gnv">${GN}</b><button${c} data-gn="1" aria-label="Un élève de plus">+</button></span><button${c} data-qa="group" data-qk="${key}">👥 Groupe de <span class="gnv">${GN}</span></button>`};
+const VBTN=key=>`<p class="btnrow">${RV('sg_'+key.toLowerCase())}${DRAWCTL(key,1)}<b class="pkn" id="qname">${picked[key]?esc(picked[key]):''}</b></p>`;
+const store={p:'CMDE_RB1PS_',get(k,d){try{const v=localStorage.getItem(this.p+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(this.p+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(this.p+k)}catch(e){}}};
+
+/* ---------- son (Web Audio, sons synthétisés) ---------- */
+const storeT=Object.assign({},store,{p:'CMDE_RB1_'});
+/* les prénoms du cockpit sont partagés entre les decks de révision Bloc 1 publiés au même endroit */
+const SND=(()=>{let ctx=null,M=null,on=store.get('snd',true);
+ function C(){if(!ctx){const Au=window.AudioContext||window.webkitAudioContext;if(!Au)return null;ctx=new Au();M=ctx.createGain();M.gain.value=.7;M.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx}
+ function T(f,t,d,o){o=o||{};const c=C();if(!c||!on)return;const t0=c.currentTime+t,os=c.createOscillator(),g=c.createGain();os.type=o.w||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+d);const v=o.v==null?.25:o.v;g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v,t0+(o.a||.008));g.gain.exponentialRampToValueAtTime(.0001,t0+d);os.connect(g);g.connect(M);os.start(t0);os.stop(t0+d+.05)}
+ function N(t,d,o){o=o||{};const c=C();if(!c||!on)return;const t0=c.currentTime+t,len=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,len,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<len;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=o.f||2000;f.Q.value=o.q||1;const g=c.createGain();g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(o.v||.2,t0+.004);g.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(f);f.connect(g);g.connect(M);s.start(t0);s.stop(t0+d+.05)}
+ return {C,
+  tick:()=>T(1500,0,.03,{w:'square',v:.05}),
+  ding:()=>{T(880,0,.7,{v:.25});T(1318.5,.09,.8,{v:.18})},
+  clap:()=>{for(let i=0;i<70;i++){const t=Math.pow(Math.random(),.8)*2.4;N(t,.07,{f:1100+Math.random()*900,q:.9,v:.18*(1-t/3)})}},
+  roll:()=>{for(let i=0;i<14;i++)T(600+i*40,i*.06,.05,{w:'square',v:.05})},
+  gong:()=>{[110,220.5,331,442].forEach((f,i)=>T(f,0,2.6-i*.4,{v:.22/(i+1)}))},
+  get on(){return on},toggle(){on=!on;store.set('snd',on);return on}};
+})();
+function toast(t,bg){const e=$('#toast');e.textContent=t;e.style.background=bg||'';e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+function confetti(){const C=['#f26a1b','#1f4fd1','#12a150','#ffd400','#fff'];for(let i=0;i<34;i++){const p=document.createElement('div');p.className='cf';p.style.left='50%';p.style.top='45%';p.style.background=C[i%5];p.style.setProperty('--x',(Math.random()*900-450)+'px');p.style.setProperty('--y',(Math.random()*600-380)+'px');p.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(p);setTimeout(()=>p.remove(),1500)}}
+let allowCopy=false;
+function copyText(text,msg){const ok=()=>{toast(msg||'Copié');SND.ding()};const fb=()=>{allowCopy=true;const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Copie impossible','#d93838')}ta.remove();allowCopy=false};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok,fb);else fb()}
+
+/* ---------- contenu ---------- */
+const DECK='Plan stratégique marketing digital';
+const BOOST_PS='https://boostcamp.omneseducation.com/course/view.php?id=470155';
+const SRC_BM1='https://backmarket.fr/fr-fr/c/press-release/10-year-anniversary';
+const SRC_BM2='https://www.maddyness.com/2026/02/04/back-market-devient-a-son-tour-rentable-pour-la-premiere-fois/';
+const SRC_HS1='https://www.businesswire.com/news/home/20260211469584/en/HubSpot-Reports-Strong-Q4-and-Full-Year-2025-Results';
+const SRC_HS2='https://www.fool.com/earnings/call-transcripts/2026/02/11/hubspot-hubs-q4-2025-earnings-call-transcript';
+const IMG_BM='https://commons.wikimedia.org/wiki/Special:FilePath/Back_Market_Logo_Mindaro.png?width=600';
+const IMG_HS='https://commons.wikimedia.org/wiki/Special:FilePath/HubSpot_Logo.svg';
+const CR_BM='Logo : Back Market, via Wikimedia Commons';
+const CR_HS='Logo : HubSpot, via Wikimedia Commons';
+const IMG=(u,alt,cr,cls,h)=>`<figure class="im ${cls||''}" style="height:${h||'11cqw'}"><img src="${u}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ko')"><span class="ko-t">${alt}</span><figcaption>${cr}</figcaption></figure>`;
+const BATT=(cells)=>`<div class="batt">${cells.map(c=>`<div class="cell ${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div>`;
+const PPH=(hd,rows,verdict)=>`<div class="pp">${hd.map(h=>`<div class="h">${h}</div>`).join('')}${rows.map((r,i)=>`<div class="${verdict&&i===rows.length-1?'v':'s'}">${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div>`).join('')}</div>`;
+const PP=(rows)=>PPH(['Étape','Ce que montre le deck','Ce qu’il vous reste à chercher'],rows,1);
+const FORCES=[['Le marché','Quel produit, quels clients, quelle zone ?'],['Rivalité','Qui se bat déjà pour les mêmes clients ?'],['Nouveaux entrants','Est-il facile d’entrer sur ce marché ?'],['Substituts','Quelle autre solution règle le même besoin ?'],['Pouvoir des clients','Peuvent-ils imposer leur prix, partir facilement ?'],['Pouvoir des fournisseurs','Peuvent-ils imposer leurs conditions ?']];
+const Q=[
+ {k:'Q13',lvl:'Comprendre',bloc:'Qui est le concurrent de qui ?',help:'Suivez le pas à pas Porter : délimitez d’abord le marché, puis placez les reconditionneurs.',t:'Pour Back Market, les 1 800 reconditionneurs sont-ils des fournisseurs ou des clients ? Montrez que votre réponse change la lecture des cinq forces.'},
+ {k:'Q14',lvl:'Appliquer',bloc:'Qui est le concurrent de qui ?',help:'Utilisez la phrase du cours : pour [cible] qui [problème], [marque] est [catégorie] qui [bénéfice], contrairement à [concurrent], parce que [preuve].',t:'Écrivez en une ligne le positionnement de Back Market, puis faites le test du concurrent : Apple vend aussi des appareils reconditionnés. Votre phrase survit-elle ? Même test pour votre alternance.'},
+ {k:'Q15',lvl:'Critiquer',bloc:'Qui est le concurrent de qui ?',help:'Refaites l’étape 0 du pas à pas avec chacun des deux marchés, et comparez les forces.',t:'Le reconditionné est-il un secteur, ou un substitut dans le secteur du smartphone neuf ? Expliquez pourquoi vos cinq forces sont fausses tant que vous n’avez pas tranché.'},
+ {k:'Q16',lvl:'Comprendre',bloc:'Le bon objectif, le bon chiffre',help:'Reprenez le pas à pas SMARTE et le texte de Doran (1981).',t:'« Augmenter le nombre de clients de 16 % en 2025 » : est-ce un objectif SMART au sens de Doran ? Quelle lettre manque, et pourquoi est-ce celle qui compte le plus en entreprise ?'},
+ {k:'Q17',lvl:'Appliquer',bloc:'Le bon objectif, le bon chiffre',help:'Inbound : attirer (Halligan et Shah, 2010). Outbound : aller chercher. Placez chacun sur un étage du tunnel.',t:'HubSpot, inventeur de l’inbound, vend un agent de prospection. Contradiction ou complément ? Dessinez le tunnel où inbound et outbound se passent le relais, puis faites-le pour votre alternance.'},
+ {k:'Q18',lvl:'Critiquer',bloc:'Le bon objectif, le bon chiffre',help:'Un KPI de volume a besoin d’un KPI de valeur à côté de lui.',t:'Le nombre de clients peut monter pendant que l’entreprise perd de la valeur. Expliquez comment, et proposez le KPI qui protège votre plan de ce piège.'}
+];
+const NBX={k:'PLAN',title:'Mon alternance : Porter, positionnement, objectif',intro:'Un fait et sa source par ligne. Pas de source : ligne vide, ou « hypothèse à vérifier ».',fields:[['PL_ENT','Mon entreprise (alternance) ou notre projet de groupe'],['PL_MAR','Étape 0 · Le marché, délimité en une phrase'],['PL_RIV','Rivalité'],['PL_NEW','Nouveaux entrants'],['PL_SUB','Substituts'],['PL_CLI','Pouvoir des clients'],['PL_FOU','Pouvoir des fournisseurs'],['PL_POS','Ma phrase de positionnement'],['PL_TEST','Test du concurrent : quel concurrent, et la phrase survit-elle ?'],['PL_OBJ','Mon objectif SMARTE'],['PL_RESP','Qui en répond dans l’entreprise ?'],['PL_KPI','Le KPI de valeur qui protège mon plan']]};
+const SEG={
+ v5:{q:'Back Market relie des clients à 1 800 reconditionneurs. Pour Back Market, un reconditionneur est…',o:['un fournisseur','un client','les deux à la fois','un concurrent'],a:2,x:'Sur une place de marché, le même acteur peut être <b>fournisseur et client</b>. Porter ne le décide pas pour vous : c’est à vous de délimiter, puis de justifier (Q13).'},
+ v6:{q:'HubSpot a inventé l’inbound. Son agent de prospection, qui va chercher le client, relève…',o:['de l’inbound','de l’outbound','du référencement naturel','de la publicité display'],a:1,x:'Aller chercher le client, c’est de l’<b>outbound</b>. L’inventeur de l’inbound vend aussi de l’outbound : les deux se passent le relais dans le même tunnel (Q17).'}
+};
+const VOTE=['vote','Main levée · maintenant · rien à envoyer'];
+const qSlide=(i)=>({id:Q[i].k.toLowerCase(),q:Q[i]});
+const SL=[
+{id:'cover',cls:'dark',html:()=>`${LOGO}<div class="cover"><p class="kick">CMDE · RÉVISION BLOC 1</p><h1>Plan stratégique<br>marketing digital<br><em>Qui est le concurrent de qui ?</em></h1><p>Révision du mercredi 16 décembre · Grande présentation du lundi 4 janvier</p><span class="badge">BA3 · Groupes 311 et 312 · ESCE · Stephen J. Blackman</span></div><div class="gdpr">🔒 RGPD · prénoms uniquement. Ton carnet reste sur ton appareil. Aucune note n’est attribuée par un système automatique : chaque point est décidé par l’enseignant, en classe.</div>`},
+{id:'plan',cls:'dark',html:()=>H('Plan du Bloc 1','Cinq cours, une batterie qui se charge')+`<div class="body"><div class="battw">${BATT([['full','Étude de marché','✓ chargé'],['full','Modes et tendances','✓ chargé'],['full','Panorama et écosystème du webmarketing','✓ chargé'],['chg','Plan stratégique marketing digital','⚡ en charge · ce cours'],['','Campagne marketing digital 360','à venir']])}</div><div class="lgd"><span><i style="background:#12a150"></i>chargé</span><span><i style="background:#f26a1b"></i>en charge aujourd’hui</span><span><i style="background:#1e2d5e;box-shadow:inset 0 0 0 .2cqw #8a9bd0"></i>à venir</span></div><div class="big">Cours 4 sur 5, deux rappels : <em>la concurrence</em> (Back Market), puis <em>les objectifs</em> (HubSpot).</div></div>`},
+{id:'batt',cls:'dark',html:()=>H('Votre batterie · Plan stratégique','La théorie vue en cours, ce que la révision complète')+`<div class="body dense"><div class="battw"><div class="pct">80 %<small>vu en cours · 100 % après la révision</small></div>${BATT([['full','Cible, positionnement','Test du concurrent'],['full','SMARTE','Doran, 1981'],['full','PESTEL, Porter','Concurrence'],['full','Inbound, KPI','Budget sur tableur'],['rev','Pas à pas','Porter, positionnement, SMARTE · ⚡ révision']])}</div><div class="row3"><div class="c full"><h3>✓ Déjà vu en cours</h3><ul class="li"><li>Cible et décideur</li><li>Positionnement et test du concurrent</li><li>Produit et prix</li><li>Objectifs SMARTE (Doran, 1981)</li><li>PESTEL (Aguilar, 1967) et concurrence (Porter, 1980)</li><li>Inbound (Halligan et Shah, 2010), budget sur tableur, KPI</li></ul></div><div class="c or"><h3>⚡ Cette révision complète</h3><ul class="li"><li>Lire un secteur avec Porter, pas à pas : Back Market</li><li>Écrire un positionnement qui survit au test du concurrent</li><li>Écrire un objectif SMARTE, pas à pas : HubSpot</li><li>Groupes de révision : une question chacun</li></ul></div><div class="c line"><h3>📌 Vos devoirs liés</h3><ul class="li"><li>Mon alternance : entreprise, poste, missions</li><li>Mon alternance × Plan stratégique marketing digital</li><li>Mon cahier du bloc 1</li></ul></div></div></div>`+F('Cellules de la batterie : les concepts du cours Plan stratégique marketing digital. La cinquième cellule est celle de cette révision.','sm')},
+{id:'qf5',cls:'or',html:()=>QF('QUESTION','Avant les cinq forces :<br>de quel marché parle-t-on ?')},
+{id:'v5',cls:'dark',ck:VOTE,html:()=>H('Main levée','Rappel 5 · avant la théorie')+`<div class="body"><div class="vq">${SEG.v5.q}</div>${segBlock('v5')}${VBTN('V5')}</div>`},
+{id:'r5',html:()=>H('Avant les cinq forces : de quel marché parle-t-on ?','Plan stratégique · Rappel 5 sur 6')+`<div class="body"><div class="row3">${card('blue','Cinq forces','Rivalité, nouveaux entrants, substituts, pouvoir des clients, pouvoir des fournisseurs. Elles mesurent l’attrait d’un secteur, pas la qualité d’une entreprise.','Porter, 1980')}${card('or','Positionnement','La place que l’offre veut occuper dans l’esprit de la cible, face aux concurrents.','Vu en cours')}${card('dark','Test du concurrent','Si un concurrent peut signer votre phrase de positionnement, ce n’est pas un positionnement.','Vu en cours')}</div></div>`+F('Sur une place de marché, le même acteur peut être fournisseur et client. Porter ne le décide pas pour vous.')},
+{id:'cas5',cls:'dark',html:()=>H('Le cas Back Market','Une place de marché du reconditionné')+`<div class="body tall"><div class="casg">${IMG(IMG_BM,'Back Market',CR_BM,'lg dk','100%')}<div class="row2">${card('fact','Depuis 2014','place de marché française qui relie des clients à des reconditionneurs professionnels : 1 800 partenaires en 2024.')}${card('fact','18 millions','de clients dans 17 pays (février 2026).')}${card('fact','Rentable','en Europe en 2024, puis au niveau mondial en 2025.')}${card('line','Fournisseur ou client ?','Sur une place de marché, le même acteur peut être les deux.')}</div></div><div class="big">Porter ne délimite pas le marché pour vous. <em>Vous tranchez d’abord, vous comptez ensuite.</em></div></div>`+F(`Sources : ${A(SRC_BM1,'Back Market, communiqué du 19 sept. 2024')} · ${A(SRC_BM2,'Maddyness, 4 févr. 2026')} · Porter, M. E. (1980), Competitive Strategy, Free Press · Reprendre le cours : ${A(BOOST_PS,'Plan stratégique sur Boostcamp')}`,'sm')},
+{id:'po1',html:()=>H('Comment lire un secteur avec les cinq forces de Porter','Pas à pas · le marché d’abord, les forces ensuite')+`<div class="body tall">${STEPS([['0 · Délimiter','Quel produit, quels clients, quelle zone ? Une phrase, avant toute force.'],['1 · Rivalité','Qui se bat déjà pour les mêmes clients ?'],['2 · Entrants','Est-il facile d’entrer sur ce marché ?'],['3 · Substituts','Quelle autre solution règle le même besoin ?'],['4 · Clients','Peuvent-ils imposer leur prix, partir facilement ?'],['5 · Fournisseurs','Peuvent-ils imposer leurs conditions ?'],['Conclure','Le secteur est-il attractif ? On juge le secteur, pas l’entreprise.']]).replace('class="steps"','class="steps sm"')}</div>`+F('Porter, M. E. (1980), Competitive Strategy, Free Press · Une source par force. Pas de source, ligne vide.')},
+{id:'po2',html:()=>H('Pas à pas · Back Market','Selon le marché choisi à l’étape 0, les forces changent')+`<div class="body tall"><div class="ppw">${PP([['0 · Délimiter','Choix A : le marché du reconditionné. Choix B : le marché du smartphone, neuf compris.','Tranchez avant de continuer (Q15).'],['1 · Rivalité','Selon B, les vendeurs de neuf entrent dans la rivalité. Apple vend aussi du reconditionné.','Qui d’autre ? Une source.'],['2 · Substituts','Selon A, le neuf est un substitut. Selon B, ce n’est plus un substitut : c’est un rival.','Ce qui change selon le choix.'],['3 · Fournisseurs','1 800 reconditionneurs partenaires en 2024 : ils fournissent les appareils et passent par la place de marché pour vendre.','Fournisseurs, clients, ou les deux ? (Q13)'],['4 · Clients','18 millions de clients dans 17 pays (février 2026).','Peuvent-ils partir facilement ? Une source.'],['Verdict','Secteur attractif ?','Vos forces changent avec l’étape 0.']])}${IMG(IMG_BM,'Back Market',CR_BM,'lg dk','100%')}</div></div>`+F(`Sources : ${A(SRC_BM1,'Back Market, 19 sept. 2024')} · ${A(SRC_BM2,'Maddyness, 4 févr. 2026')}`,'sm')},
+{id:'po3',html:()=>H('À vous · les cinq forces de votre alternance','La même grille, vide. Le marché d’abord.')+`<div class="body dense"><div class="pg">${FORCES.map((f,i)=>`<div class="c line"><h3><b class="lt">${i}</b>${f[0]}</h3><p>${f[1]}<br>Fait : ……………… · Source : ………………</p></div>`).join('')}</div><p class="btnrow"><button class="slidebtn" data-open="PLAN">📓 Remplir dans le carnet</button>${CD(5)}${CD(10)}</p></div>`+F('Le marché délimité en une phrase, puis une source par force.')},
+{id:'pz1',html:()=>H('Comment écrire un positionnement qui survit au test du concurrent','Pas à pas · la méthode vue en cours')+`<div class="body tall">${STEPS([['1 · La carte','Deux critères qui comptent pour la cible (questionnaire), trois concurrents réels sourcés, l’espace libre.'],['2 · La phrase','« Pour [cible] qui [problème], [marque] est [catégorie] qui [bénéfice], contrairement à [concurrent], parce que [preuve]. »'],['3 · Le test','Remplacez le nom de votre marque par celui d’un concurrent. Si la phrase reste vraie, ce n’est pas un positionnement.'],['4 · Réécrire','Changez le bénéfice ou la preuve jusqu’à ce que le concurrent ne puisse plus signer.']])}</div>`+F('« Qualité, service, écoute » : tout le monde le dit, donc ça ne distingue personne · Séance du 13 octobre.')},
+{id:'pz2',html:()=>H('Test du concurrent · Back Market face à Apple','On teste une phrase faible, puis on réécrit')+`<div class="body"><div class="row3">${card('line','1 · La phrase faible','« Back Market vend des appareils reconditionnés de qualité, au meilleur prix. »','Phrase d’exemple, à ne pas recopier')}${card('dark','2 · Le test','« Apple vend des appareils reconditionnés de qualité… » La phrase reste vraie : raté.','Apple vend aussi du reconditionné')}${card('or','3 · Réécrire','Gardez la structure du cours. Cherchez ce qu’Apple ne peut pas dire : le deck vous donne 1 800 reconditionneurs et 17 pays.','→ Q14')}</div><div class="big">Un positionnement que le concurrent peut signer <em>ne positionne rien.</em></div></div>`+F(`Faits : ${A(SRC_BM1,'Back Market, 19 sept. 2024')} · ${A(SRC_BM2,'Maddyness, 4 févr. 2026')}`,'sm')},
+qSlide(0),qSlide(1),qSlide(2),
+{id:'qf6',cls:'or',html:()=>QF('QUESTION','Un objectif atteint,<br>mais par qui ?')},
+{id:'v6',cls:'dark',ck:VOTE,html:()=>H('Main levée','Rappel 6 · avant la théorie')+`<div class="body"><div class="vq">${SEG.v6.q}</div>${segBlock('v6')}${VBTN('V6')}</div>`},
+{id:'r6',html:()=>H('Un objectif sans responsable n’est pas un objectif.','Plan stratégique · Rappel 6 sur 6')+`<div class="body"><div class="row3">${card('blue','SMART','Spécifique, mesurable, assignable, réaliste, temporel. Dans le texte original, le A veut dire « assignable » : quelqu’un en répond. Le E de SMARTE est celui vu en cours.','Doran, 1981')}${card('or','Inbound','Attirer le client avec un contenu utile au lieu de l’interrompre. L’outbound, c’est aller le chercher.','Halligan et Shah, 2010')}${card('dark','KPI','Un indicateur rattaché à un objectif. Un KPI qui monte n’est pas forcément une bonne nouvelle.','Vu en cours')}</div></div>`+F('L’inventeur de l’inbound vend aussi de l’outbound. Les deux se passent le relais dans le même tunnel.')},
+{id:'cas6',cls:'dark',html:()=>H('Le cas HubSpot','L’inventeur de l’inbound vend aussi de l’outbound')+`<div class="body tall"><div class="casg">${IMG(IMG_HS,'HubSpot',CR_HS,'lg','100%')}<div class="row2">${card('fact','Halligan et Shah','cofondateurs de HubSpot, auteurs d’Inbound Marketing.')}${card('fact','3,13 Md$','de chiffre d’affaires en 2025 (+19 %).')}${card('fact','288 706','clients en 2025 (+16 %).')}${card('fact','10 000+','clients activent son agent de prospection, un outil d’outbound.')}</div></div><div class="big">Inbound et outbound <em>se passent le relais dans le même tunnel.</em></div></div>`+F(`Sources : ${A(SRC_HS1,'HubSpot, résultats 2025, 11 févr. 2026')} · ${A(SRC_HS2,'Conférence de résultats, The Motley Fool')} · Doran, G. T. (1981), Management Review, 70(11), 35-36`,'sm')},
+{id:'sm1',html:()=>H('Comment écrire un objectif SMARTE','Pas à pas · une lettre, une question, l’exemple HubSpot')+`<div class="body tall"><div class="ppw">${PPH(['Lettre','La question à vous poser','HubSpot : « +16 % de clients en 2025 »'],[['S · Spécifique','Quel indicateur précis ?','Le nombre de clients.'],['M · Mesurable','Où est-il mesuré, par qui ?','Rapport annuel : 288 706 clients en 2025.'],['A · Atteignable','Avons-nous les moyens ?','Chez Doran, le A veut dire « assignable » : qui en répond ? (Q16)'],['R · Réaliste','Le point de départ est-il sourcé ?','+16 % par rapport à 2024, sourcé.'],['T · Temporel','Pour quand ?','2025.'],['E · Éthique et écologique','Sans nuire aux personnes ni à l’environnement ?','À vous de le vérifier.'],['Le piège','Le KPI qui monte','Plus de clients ne veut pas dire plus de valeur (Q18).']],1)}${IMG(IMG_HS,'HubSpot',CR_HS,'lg','100%')}</div></div>`+F(`Grille SMARTE : séance du 13 octobre · Doran (1981) · ${A(SRC_HS1,'HubSpot, résultats 2025')}`,'sm')},
+{id:'sm2',html:()=>H('À vous · l’objectif SMARTE de votre alternance','Complétez la phrase, puis passez les deux tests')+`<div class="body"><div class="c line"><p class="fill">Faire passer <b>[indicateur]</b> de <b>[point de départ sourcé]</b> à <b>[cible]</b> d’ici le <b>[date]</b>, mesuré dans <b>[outil]</b> par <b>[responsable]</b>, sans <b>[ce que l’on s’interdit]</b>.</p></div><div class="row2">${card('blue','Test du problème','Si l’objectif est atteint, le problème de l’étude est-il réglé ? Si non, ce n’est pas le bon objectif.')}${card('or','Test du KPI qui monte','À côté du KPI de volume, ajoutez un KPI de valeur qui ne peut pas monter si l’entreprise s’appauvrit.')}</div><p class="btnrow"><button class="slidebtn" data-open="PLAN">📓 Écrire mon objectif dans le carnet</button>${CD(5)}</p></div>`+F('Point de départ sans source : la ligne reste vide. Demandez le chiffre à votre tuteur.')},
+qSlide(3),qSlide(4),qSlide(5),
+{id:'revgrp',cls:'dark',html:()=>H('Groupes de révision','Groupes mélangés au hasard · une question chacun')+`<div class="body">${STEPS([['Le tirage','La roue mélange les présents : pas de groupe entre amis.'],['Une question','Chaque membre reçoit une question de la banque du deck (Q13 à Q18).'],['Présentez','Présente ta question avec ton alternance ou ton projet de groupe. Deux minutes, debout.']])}<p class="btnrow"><button class="slidebtn" data-qa="rev" data-qk="REVGRP">🎲 Un groupe de révision (<span class="gnv">${GN}</span>)</button><span class="gn"><button class="slidebtn ghost" data-gn="-1" aria-label="Un élève de moins">−</button><b class="gnv">${GN}</b><button class="slidebtn ghost" data-gn="1" aria-label="Un élève de plus">+</button></span><button class="slidebtn ghost" data-qa="revall" data-qk="REVGRP">👥 Toute la classe en groupes</button>${CD(5)}</p></div>`+F('🔒 Prénoms uniquement, saisis dans le cockpit prof et gardés dans ce navigateur. Un tirage n’est pas une évaluation : chaque point se décide en classe.')},
+{id:'liens',html:()=>H('Liens du cours','Plan stratégique · supports, lectures, devoirs')+`<div class="body"><div class="row2"><div class="c"><h3>Supports</h3><ul class="lk"><li>${A(BOOST_PS,'Cours Boostcamp')}</li><li>${A('https://boostcamp.omneseducation.com/mod/url/view.php?id=4434893','Les slides du cours (révision)')}</li><li>${A('https://boostcamp.omneseducation.com/mod/url/view.php?id=4434896','Bloc 1 : théorie et guide')}</li><li>${A('https://boostcamp.omneseducation.com/mod/resource/view.php?id=4434890','CMDE Bloc 1 — guide (PDF)')}</li><li>${A('https://boostcamp.omneseducation.com/mod/url/view.php?id=4342846','Slides de la séance du 13 octobre')}</li></ul></div><div class="c"><h3>Lectures</h3><ul class="lk"><li>${A('https://boostcamp.omneseducation.com/mod/page/view.php?id=4409371','Kotler et al., <i>Marketing Management</i>')}</li><li>${A('https://boostcamp.omneseducation.com/mod/page/view.php?id=4409373','Truphème et Gastaud, <i>La boîte à outils du marketing digital</i>')}</li><li>${A('https://boostcamp.omneseducation.com/mod/page/view.php?id=4409374','Weinberg et Mares, <i>Traction</i>')}</li></ul><h3 style="margin-top:1.2cqw">Devoirs</h3><ul class="lk"><li>${A('https://boostcamp.omneseducation.com/mod/assign/view.php?id=4341966','Mon alternance : entreprise, poste, missions')}</li><li>${A('https://boostcamp.omneseducation.com/mod/assign/view.php?id=4342832','Mon alternance × Plan stratégique marketing digital')}</li><li>${A('https://boostcamp.omneseducation.com/mod/assign/view.php?id=4434898','Mon cahier du bloc 1')}</li></ul></div></div></div>`},
+{id:'copie',cls:'dark',ck:['send','Carnet · copiez tout · collez-le sur Boostcamp'],html:()=>QF('AVANT DE PARTIR','Copiez votre carnet.<br>Collez-le sur Boostcamp.','Un seul bouton : vos réponses Q13 à Q18, vos cinq forces, votre positionnement et votre objectif.')+`<div style="position:absolute;left:8%;bottom:9%" class="btnrow"><button class="slidebtn" data-copyall>📋 Copier tout mon carnet</button><button class="slidebtn ghost" data-open="">📓 Ouvrir le carnet</button>${CD(3)}</div>`},
+{id:'sources',html:()=>H('Sources et références','')+`<div class="body"><div class="src">
+<p>Doran, G. T. (1981). There’s a S.M.A.R.T. way to write management’s goals and objectives. <i>Management Review</i>, 70(11), 35-36.</p>
+<p>Halligan, B., et Shah, D. (2010). <i>Inbound Marketing: Get Found Using Google, Social Media, and Blogs</i>. Wiley.</p>
+<p>Kotler, P., et Keller, K. L. (2016). <i>Marketing Management</i> (15e éd.). Pearson.</p>
+<p>Porter, M. E. (1980). <i>Competitive Strategy</i>. Free Press.</p>
+<p>Truphème, S., et Gastaud, P. (2023). <i>La boîte à outils du marketing digital</i>. Dunod.</p>
+<p>Weinberg, G., et Mares, J. (2015). <i>Traction</i>. Portfolio.</p>
+<p>Back Market (2024). ${A(SRC_BM1,'Communiqué de presse, 10 ans, 19 septembre 2024')}</p>
+<p>Maddyness (2026). ${A(SRC_BM2,'Back Market devient à son tour rentable pour la première fois, 4 février 2026')}</p>
+<p>HubSpot (2026). ${A(SRC_HS1,'HubSpot Reports Strong Q4 and Full Year 2025 Results, 11 février 2026')}</p>
+<p>The Motley Fool (2026). ${A(SRC_HS2,'HubSpot Q4 2025 earnings call transcript')}</p>
+<p>Images : ${A('https://commons.wikimedia.org/wiki/File:Back_Market_Logo_Mindaro.png','Back Market Logo Mindaro')} · ${A('https://commons.wikimedia.org/wiki/File:HubSpot_Logo.svg','HubSpot Logo')}, Wikimedia Commons.</p>
+</div></div>`}
+];
+
+/* ---------- moteur ---------- */
+let cur=0;
+const S=SL;
+const TCH=()=>store.get('tmode',false);
+let T=storeT.get('teacher',{names:[],off:[],count:{}});
+function saveT(){storeT.set('teacher',T)}
+let segCounts=store.get('votes',{});
+let picked={};
+let GN=store.get('gn',3);
+function segBlock(key){const r=SEG[key],c=segCounts[key]||r.o.map(()=>0);return `<div class="segw" id="sg_${key}"><div class="seg" style="grid-template-columns:repeat(${r.o.length},1fr)">${r.o.map((o,i)=>`<div class="k ${r.a===i?'ans':''}"><b>${'ABCD'[i]}</b><span>${o}</span>${TCH()?`<div class="cnt">${c[i]||0}</div><div class="bt"><button data-sk="${key}" data-sc="${i}" data-d="-1">−</button><button data-sk="${key}" data-sc="${i}" data-d="1">+</button></div>`:''}</div>`).join('')}</div>${r.x?`<div class="segx">${r.x}</div>`:''}</div>`}
+function qHTML(s){const q=s.q,name=picked[q.k];
+ const top=!q.bonus?`<div class="qd-top"><span class="qd-tag">${q.k}</span><span class="qd-name ${name?'':'idle'}" id="qname">${name?esc(name):esc(q.bloc)}</span><div class="qd-btns">${DRAWCTL(q.k)}<button class="pl" data-qa="bravo" aria-label="Bravo">👏</button></div></div>`
+  :`<div class="qd-top"><span class="qd-tag">QUESTION DE GROUPE · ${q.k}</span><span class="qd-name idle">${esc(q.bloc)}</span></div>`;
+ return `${top}<div class="qd-body"><span class="qd-lvl ${q.bonus?'bonus':''}">${esc(q.k==='Bonus'?q.lvl.toUpperCase():q.k+' · '+q.lvl.toUpperCase())}</span><h2>${esc(q.t)}</h2><p class="qd-help"><b>Pour répondre :</b> ${esc(q.help)} Un auteur du cours, un fait sourcé.</p><div class="btnrow"><button class="slidebtn" data-open="${q.k}">📓 Ma réponse dans le carnet</button>${CD(3)}${CD(5)}</div></div>${LOGO}<div class="ckb nb" data-open="${q.k}">📓 Carnet · ${q.k} · écris ta réponse, tu copieras tout à la fin</div>`}
+function typo(h){return h.replace(/« /g,'«\u00a0').replace(/ (»|\?|:|;|!|%)/g,'\u00a0$1').replace(/(\d) (\d{3})/g,'$1\u00a0$2')}
+function render(){
+ const s=S[cur],el=$('#slide');
+ el.className='slide '+(s.q?'qd':(s.cls||''));
+ el.innerHTML=typo(s.q?qHTML(s):s.html());
+ $('#pos').textContent=(cur+1)+' / '+S.length;
+ const tpp=$('#tpPos');if(tpp)tpp.textContent=(cur+1)+' / '+S.length;
+ document.querySelectorAll('.tpKey').forEach(x=>x.textContent=curKey());
+ if(s.ck){const d=document.createElement('div');d.className='ckb '+s.ck[0];d.innerHTML=(s.ck[0]==='vote'?'✋ ':'📋 ')+s.ck[1];if(s.ck[0]==='send')d.onclick=()=>copyAll();el.appendChild(d)}
+ store.set('pos',cur);
+}
+function jump(i){i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;cur=i;render()}
+const isInter=s=>s.q||(s.ck&&s.ck[0]==='vote');
+function skip(d){let i=cur+d;while(i>=0&&i<S.length&&isInter(S[i]))i+=d;jump(i)}
+function go(d){jump(cur+d)}
+function slideLabel(s){if(s.q)return s.q.k+' · '+s.q.t;const d=document.createElement('div');d.innerHTML=s.html();const e=d.querySelector('.stitle')||d.querySelector('.qf h2')||d.querySelector('.cover h1');if(!e)return s.id;const c=e.cloneNode(true);c.querySelectorAll('small').forEach(x=>x.remove());return c.textContent.trim()}
+function openNav(){const g=$('#navG');g.innerHTML=S.map((s,i)=>{const ic=s.q?'❓':(s.ck&&s.ck[0]==='vote')?'✋':(s.ck&&s.ck[0]==='send')?'📋':'';return `<button class="${i===cur?'on':''} ${isInter(s)?'it':''} ${s.cls||''}" data-go="${i}"><i>${i+1}</i><span>${esc(slideLabel(s))}</span>${ic?`<em>${ic}</em>`:''}</button>`}).join('');$('#nav').style.display='flex';const on=g.querySelector('.on');if(on)on.scrollIntoView({block:'center'})}
+function closeNav(){$('#nav').style.display='none'}
+$('#navG').onclick=e=>{const b=e.target.closest('[data-go]');if(b){closeNav();jump(+b.dataset.go)}};
+$('#navX').onclick=closeNav;$('#pos').onclick=openNav;
+let jbuf='',jT=null;function jshow(){$('#jmp').textContent=jbuf?'→ '+jbuf+' ⏎':''}
+let cdT=null;
+function countdown(min){clearInterval(cdT);const box=$('#cd');const end=Date.now()+min*60000;let last=-1;box.style.display='block';box.classList.remove('end');
+ const tick=()=>{const r=Math.max(0,end-Date.now()),m=Math.floor(r/60000),sec=Math.floor(r%60000/1000);box.textContent=m+':'+String(sec).padStart(2,'0');const c=Math.ceil(r/1000);if(c<=5&&c>0&&c!==last){last=c;SND.tick()}if(!r){box.classList.add('end');clearInterval(cdT);SND.gong();toast('Temps écoulé')}};tick();cdT=setInterval(tick,200)}
+$('#cd').onclick=()=>{clearInterval(cdT);$('#cd').style.display='none'};
+
+/* tirage au sort : parmi les présents, d'abord ceux qui sont passés le moins. Un tirage n'est pas une évaluation. */
+function present(){return T.names.filter(n=>T.off.indexOf(n)<0)}
+function fairPick(p,n){return p.map(x=>({x,c:T.count[x]||0,r:Math.random()})).sort((a,b)=>a.c-b.c||a.r-b.r).slice(0,n).map(o=>o.x)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function record(key,list){list.forEach(x=>T.count[x]=(T.count[x]||0)+1);saveT();picked[key]=list.join(' · ')}
+function setGN(v){GN=Math.max(1,Math.min(12,v));store.set('gn',GN);document.querySelectorAll('.gnv').forEach(e=>e.textContent=GN)}
+const curKey=()=>{const s=S[cur];return s.q?s.q.k:s.id.toUpperCase()};
+const WCOL=['#f26a1b','#1b2f66','#1f4fd1','#12a150'];
+const wh={mode:'',key:'',busy:false,p:[],theta:0,run:0};
+const whOpen=()=>$('#wh').classList.contains('on');
+function needNames(){const p=present();if(!p.length){toast('Collez la liste des prénoms dans le cockpit prof','#d93838');openTp();return null}return p}
+function drawWheel(th){const c=$('#whC'),x=c.getContext('2d'),W=c.width,R=W/2-10,p=wh.p,n=p.length,a=2*Math.PI/n;
+ x.clearRect(0,0,W,W);x.save();x.translate(W/2,W/2);
+ for(let i=0;i<n;i++){let col=WCOL[i%4];if(n>1&&i===n-1&&n%4===1)col=WCOL[2];
+  x.beginPath();x.moveTo(0,0);x.arc(0,0,R,th+i*a,th+(i+1)*a);x.closePath();x.fillStyle=col;x.fill();x.strokeStyle='#fff';x.lineWidth=3;x.stroke();
+  x.save();x.rotate(th+(i+.5)*a);x.fillStyle='#fff';const fs=Math.max(16,Math.min(46,R*a*.55));x.font='800 '+fs+'px system-ui,"Segoe UI",Arial,sans-serif';x.textAlign='right';x.textBaseline='middle';
+  let s=p[i];const mw=R*.68;if(x.measureText(s).width>mw){while(s.length>1&&x.measureText(s+'…').width>mw)s=s.slice(0,-1);s+='…'}x.fillText(s,R-24,0);x.restore()}
+ x.beginPath();x.arc(0,0,R,0,2*Math.PI);x.strokeStyle='#fff';x.lineWidth=8;x.stroke();
+ x.beginPath();x.arc(0,0,R*.16,0,2*Math.PI);x.fillStyle='#10204a';x.fill();x.lineWidth=6;x.stroke();
+ x.fillStyle='#fff';x.font='900 '+Math.round(R*.075)+'px system-ui,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('ESCE',0,2);x.restore()}
+function underPtr(th,n){const a=2*Math.PI/n;let v=(-Math.PI/2-th)%(2*Math.PI);if(v<0)v+=2*Math.PI;return Math.floor(v/a)%n}
+function openWheel(key){const p=needNames();if(!p)return;wh.run++;wh.busy=false;wh.mode='wheel';wh.key=key;wh.p=shuffle(p.slice());
+ $('#wh').className='on';$('#whT').textContent='ROUE DE LA FORTUNE · '+key+' · '+p.length+' présents';const N=$('#whN');N.className='whn';N.textContent='';drawWheel(wh.theta);spin()}
+function spin(){if(wh.busy)return;const p=wh.p,n=p.length,a=2*Math.PI/n,pick=fairPick(p,1)[0],i=p.indexOf(pick);
+ const t0=wh.theta;let tgt=-Math.PI/2-(i+.5)*a+(Math.random()-.5)*a*.6;const min=t0+2*Math.PI*6;tgt+=Math.ceil((min-tgt)/(2*Math.PI))*2*Math.PI;
+ wh.busy=true;const run=++wh.run,N=$('#whN');N.className='whn';const dur=4800,st=performance.now();let last=-1;SND.C();
+ const step=now=>{if(run!==wh.run)return;const k=Math.min(1,(now-st)/dur),e=1-Math.pow(1-k,4),th=t0+(tgt-t0)*e;wh.theta=th;drawWheel(th);
+  const u=underPtr(th,n);if(u!==last){last=u;N.textContent=p[u];if(k<1)SND.tick()}
+  if(k<1)requestAnimationFrame(step);else{wh.busy=false;wh.theta=th%(2*Math.PI);N.textContent=pick;N.className='whn win';record(wh.key,[pick]);SND.ding()}};
+ requestAnimationFrame(step)}
+function openGroup(key){const p=needNames();if(!p)return;wh.run++;wh.busy=false;wh.mode='group';wh.key=key;$('#wh').className='on grp';
+ const n=Math.min(GN,p.length);$('#whT').textContent='TIRAGE DE GROUPE · '+key+' · '+n+' élève'+(n>1?'s':'')+' sur '+p.length+' présents';if(n<GN)toast('Seulement '+p.length+' présents');rollGroup()}
+function rollGroup(){if(wh.busy)return;const p=present();if(!p.length)return;const n=Math.min(GN,p.length),pick=fairPick(p,n),G=$('#whG');
+ G.innerHTML=pick.map(()=>'<div>·</div>').join('');const els=[...G.children];wh.busy=true;const run=++wh.run;let k=0,done=0;SND.roll();
+ const iv=setInterval(()=>{if(run!==wh.run){clearInterval(iv);return}k++;
+  els.forEach(e=>{if(!e.classList.contains('win'))e.textContent=p[Math.floor(Math.random()*p.length)]});
+  if(k>=14&&(k-14)%4===0&&done<els.length){els[done].textContent=pick[done];els[done].classList.add('win');SND.tick();done++}
+  if(done>=els.length){clearInterval(iv);wh.busy=false;record(wh.key,pick);SND.ding()}},70)}
+/* groupes de révision : groupes mélangés au hasard, une question de la banque du deck pour chaque membre */
+const REVQ=()=>Q.filter(q=>!q.bonus);
+function assignQ(n){const b=REVQ(),out=[];let pool=[];for(let i=0;i<n;i++){if(!pool.length)pool=shuffle(b.slice());out.push(pool.pop())}return out}
+const CONS='🎤 Présente avec ton alternance ou ton projet de groupe';
+function openRev(key){const p=needNames();if(!p)return;wh.run++;wh.busy=false;wh.mode='rev';wh.key=key;$('#wh').className='on rev';rollRev()}
+function rollRev(){if(wh.busy)return;const p=present();if(!p.length)return;const n=Math.min(GN,p.length),pick=fairPick(p,n),qs=assignQ(n);
+ $('#whT').textContent='GROUPE DE RÉVISION · '+n+' élève'+(n>1?'s':'')+' · une question chacun';if(n<GN)toast('Seulement '+p.length+' présents');
+ const R=$('#whRv');R.innerHTML=typo('<div class="rvg">'+pick.map((x,i)=>`<div class="rvc spin"><div class="nm">·</div><span class="qk">${esc(qs[i].k)} · ${esc(qs[i].lvl)}</span><div class="qt">${esc(qs[i].t)}</div><div class="cs">${CONS}</div></div>`).join('')+'</div>');
+ const els=[...R.querySelectorAll('.rvc')];wh.busy=true;const run=++wh.run;let k=0,done=0;SND.roll();
+ const iv=setInterval(()=>{if(run!==wh.run){clearInterval(iv);return}k++;
+  els.forEach(e=>{if(e.classList.contains('spin'))e.querySelector('.nm').textContent=p[Math.floor(Math.random()*p.length)]});
+  if(k>=12&&(k-12)%5===0&&done<els.length){const e=els[done];e.querySelector('.nm').textContent=pick[done];e.classList.remove('spin');SND.tick();done++}
+  if(done>=els.length){clearInterval(iv);wh.busy=false;record(wh.key,pick);SND.ding()}},70)}
+function openRevAll(key){const p=needNames();if(!p)return;wh.run++;wh.busy=false;wh.mode='revall';wh.key=key;$('#wh').className='on revall';buildRevAll()}
+function buildRevAll(){const p=shuffle(present().slice());if(!p.length)return;const n=Math.max(1,Math.min(GN,p.length));const G=[];for(let i=0;i<p.length;i+=n)G.push(p.slice(i,i+n));
+ if(G.length>1&&G[G.length-1].length<2&&n>2){const last=G.pop();last.forEach((x,i)=>G[i%G.length].push(x))}
+ $('#whT').textContent='TOUTE LA CLASSE · '+G.length+' groupes mélangés · une question chacun';
+ $('#whRv').innerHTML=typo(`<p class="rvl">${REVQ().map(q=>`<b>${esc(q.k)}</b> ${esc(q.t)}`).join('<br>')}<br><b>Consigne</b> : chacun présente sa question avec son alternance ou son projet de groupe.</p><div class="rva">${G.map((g,j)=>{const qs=assignQ(g.length);return `<div class="rvb" style="animation-delay:${j*.06}s"><h4>Groupe ${j+1}</h4><ul>${g.map((x,i)=>`<li><b>${esc(x)}</b> → ${esc(qs[i].k)} · ${esc(qs[i].lvl)}<i>${CONS}</i></li>`).join('')}</ul></div>`}).join('')}</div>`);SND.ding()}
+function closeWh(){wh.run++;wh.busy=false;$('#wh').className='';if(document.activeElement)document.activeElement.blur();
+ const q=$('#qname');if(q&&curKey()===wh.key&&picked[wh.key]){q.textContent=picked[wh.key];q.classList.remove('idle')}}
+$('#whX').onclick=closeWh;
+$('#whR').onclick=()=>{SND.C();wh.mode==='wheel'?spin():wh.mode==='rev'?rollRev():wh.mode==='revall'?buildRevAll():rollGroup()};
+$('#whB').onclick=()=>{SND.C();confetti();SND.clap()};
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-cd],[data-rev],[data-sc],[data-qa],[data-gn],[data-open],[data-copyall]');if(!t)return;
+ SND.C();
+ if(t.dataset.cd)countdown(+t.dataset.cd);
+ if(t.dataset.rev){const p=document.getElementById(t.dataset.rev);if(p){p.classList.toggle('rev');if(p.classList.contains('rev'))SND.ding()}}
+ if(t.dataset.sc!==undefined&&TCH()){const k=t.dataset.sk;const c=segCounts[k]||(segCounts[k]=SEG[k].o.map(()=>0));c[+t.dataset.sc]=Math.max(0,(c[+t.dataset.sc]||0)+(+t.dataset.d));SND.tick();store.set('votes',segCounts);render()}
+ if(t.dataset.qa==='wheel')openWheel(t.dataset.qk);
+ else if(t.dataset.qa==='group')openGroup(t.dataset.qk);
+ else if(t.dataset.qa==='rev')openRev(t.dataset.qk);
+ else if(t.dataset.qa==='revall')openRevAll(t.dataset.qk);
+ else if(t.dataset.qa==='bravo'){confetti();SND.clap()}
+ if(t.dataset.gn){setGN(GN+(+t.dataset.gn));SND.tick()}
+ if(t.dataset.open!==undefined)openNb(t.dataset.open);
+ if(t.hasAttribute('data-copyall'))copyAll();
+});
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+$('#full').onclick=()=>{try{if(!document.fullscreenElement){const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>toast('Plein écran indisponible'))}else document.exitFullscreen()}catch(e){toast('Plein écran indisponible')}};
+$('#bSnd').onclick=()=>{SND.C();const o=SND.toggle();$('#bSnd').textContent=o?'🔊':'🔇';toast(o?'Son activé':'Son coupé')};
+$('#bSnd').textContent=SND.on?'🔊':'🔇';
+let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(tx==null||isOv())return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?1:-1);tx=null});
+const nbOpen=()=>$('#nb').style.display==='block',tpOpen=()=>$('#tp').classList.contains('on');
+const isOv=()=>nbOpen()||tpOpen()||whOpen();
+
+/* ---------- carnet : reste sur l'appareil ---------- */
+function nbData(){return store.get('nb',{})}
+function nbSave(){const d={};document.querySelectorAll('#nb [data-f]').forEach(i=>d[i.dataset.f]=i.value);store.set('nb',d);return d}
+function nbHTML(){const d=nbData();
+ return `<div class="hd"><h2>📓 Carnet · Révision Bloc 1 · Plan stratégique</h2><button id="nbCopy" style="background:var(--green);color:#fff">📋 Copier tout</button><button id="nbPdf" style="background:#fff;color:var(--navy)">⬇ PDF</button><button id="nbClose" style="background:var(--orange);color:#fff">Retour aux slides (K)</button></div><div class="in">
+ <div class="rgpd">🔒 <b>RGPD</b> · Prénom seul, jamais ton nom de famille. Tes réponses restent sur cet appareil. Rien n’est envoyé : tu copies, puis tu colles sur Boostcamp. Aucune note n’est attribuée par un système automatique : chaque point est décidé par l’enseignant.</div>
+ <div class="sec"><h3>Toi</h3><label for="f_P">Ton prénom (prénom seul)</label><input id="f_P" data-f="P" value="${esc(d.P||'')}" maxlength="30" autocomplete="off"><label for="f_G">Ton groupe</label><select id="f_G" data-f="G"><option value="">·</option>${['311','312'].map(g=>`<option ${d.G===g?'selected':''}>${g}</option>`).join('')}</select></div>
+ ${Q.map(q=>`<div class="sec" id="nb_${q.k}"><h3><b>${q.k}</b>${esc(q.lvl)}<button class="mini" data-cq="${q.k}">copier</button></h3><p class="q">${esc(q.t)}</p><textarea data-f="${q.k}" aria-label="Réponse ${q.k}" maxlength="2500">${esc(d[q.k]||'')}</textarea></div>`).join('')}
+ <div class="sec" id="nb_${NBX.k}"><h3><b>${NBX.k}</b>${esc(NBX.title)}<button class="mini" data-cq="${NBX.k}">copier</button></h3><p class="q">${esc(NBX.intro)}</p>${NBX.fields.map(f=>`<label for="f_${f[0]}">${esc(f[1])}</label><textarea id="f_${f[0]}" data-f="${f[0]}" style="min-height:58px" maxlength="800">${esc(d[f[0]]||'')}</textarea>`).join('')}</div>
+ <div class="act"><button id="nbCopy2" style="background:var(--green);color:#fff">📋 Copier tout mon carnet</button><button id="nbPdf2" style="background:var(--navy);color:#fff">⬇ Télécharger mon PDF</button><span id="nbMsg"></span></div></div>`}
+function openNb(sec){const n=$('#nb');n.innerHTML=typo(nbHTML());n.style.display='block';n.oninput=()=>{nbSave();$('#nbMsg').innerHTML='<span class="ok">✓ enregistré sur cet appareil</span>'};
+ $('#nbClose').onclick=closeNb;['#nbCopy','#nbCopy2'].forEach(x=>$(x).onclick=copyAll);['#nbPdf','#nbPdf2'].forEach(x=>$(x).onclick=nbPdf);
+ n.querySelectorAll('[data-cq]').forEach(b=>b.onclick=()=>{const d=nbSave();if(b.dataset.cq===NBX.k){copyText(nbxText(d),NBX.title+' : copié');return}const q=Q.find(x=>x.k===b.dataset.cq);copyText(q.k+' ('+q.lvl+'). '+q.t+'\nMa réponse : '+(d[q.k]||''),q.k+' copiée')});
+ if(sec){const t=document.getElementById('nb_'+sec);if(t)setTimeout(()=>{t.scrollIntoView({behavior:'smooth',block:'start'});const ta=t.querySelector('textarea');if(ta)ta.focus({preventScroll:true})},60)}}
+function closeNb(){nbSave();$('#nb').style.display='none';if(document.activeElement)document.activeElement.blur()}
+$('#bNb').onclick=()=>openNb();
+function nbxText(d){return NBX.title+'\n'+NBX.fields.map(f=>f[1]+' : '+(d[f[0]]||'')).join('\n')}
+function nbText(){const d=$('#nb').style.display==='block'?nbSave():nbData();
+ return ['CMDE · Révision Bloc 1 · Plan stratégique · Mon carnet',(d.P?'Prénom : '+d.P:'')+(d.G?' · Groupe '+d.G:''),''].concat(Q.map(q=>q.k+' ('+q.lvl+'). '+q.t+'\nMa réponse : '+(d[q.k]||'')+'\n'),[nbxText(d)]).join('\n').trim()}
+function copyAll(){copyText(nbText(),'Carnet copié : colle-le sur Boostcamp');confetti()}
+function nbPdf(){const d=nbSave();const z=$('#pdfz');z.innerHTML=`<h1>CMDE · Révision Bloc 1 · Plan stratégique · Carnet</h1><p>${esc(d.P||'')}${d.G?' · Groupe '+esc(d.G):''} · ${new Date().toLocaleDateString('fr-FR')}</p>`+Q.map(q=>`<h3>${q.k} · ${esc(q.lvl)}</h3><p><b>${esc(q.t)}</b></p><p>${esc(d[q.k]||'·')}</p>`).join('')+`<h3>${esc(NBX.title)}</h3>`+NBX.fields.map(f=>`<p><b>${esc(f[1])}</b> : ${esc(d[f[0]]||'·')}</p>`).join('');
+ const run=()=>window.html2pdf().set({margin:10,filename:'carnet-revision-bloc1-plan-strategique.pdf',html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4'}}).from(z).save();
+ if(window.html2pdf)return run();toast('Préparation du PDF…');const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=run;s.onerror=()=>toast('PDF indisponible hors connexion : utilise « Copier tout »','#d93838');document.head.appendChild(s)}
+
+/* ---------- cockpit prof : prénoms stockés uniquement dans ce navigateur ---------- */
+function tpHTML(){const p=present();
+ return `<div class="hd"><h2>🎛 Cockpit prof</h2><button id="tpPrev" style="background:#1b2a57;color:#fff">← Précédent</button><b id="tpPos">${cur+1} / ${S.length}</b><button id="tpNext" style="background:var(--orange);color:#fff">Suivant →</button><button id="tpClose" style="background:#fff;color:var(--navy)">Fermer (T)</button></div><div class="in">
+ <div class="rgpd">🔒 Prénoms uniquement. La liste reste dans ce navigateur (stockage local), sur cet ordinateur : rien n’est écrit dans le fichier, rien n’est envoyé. La roue est un tirage, pas une évaluation : chaque point se décide en classe, par l’enseignant.</div>
+ <div class="grid"><div class="sec"><h3>Coller la liste</h3><p class="q">Un prénom par ligne. Collez, puis Enregistrer.</p><textarea id="tNames" rows="9" placeholder="Prénom&#10;Prénom&#10;…">${esc(T.names.join('\n'))}</textarea><div class="act"><button id="tSave" style="background:var(--navy);color:#fff">Enregistrer</button><button id="tWipe" style="background:#fde8e8;color:#a11">Tout effacer</button></div></div>
+ <div class="sec"><h3>Présents · ${p.length} sur ${T.names.length}</h3><p class="q">Clic sur un prénom : absent ou présent. Le chiffre indique le nombre de passages. La roue et le groupe tirent d’abord ceux qui sont passés le moins.</p><div class="chips">${T.names.map(n=>`<button data-pres="${esc(n)}" class="${T.off.indexOf(n)>-1?'off':''}">${esc(n)}<small>${T.count[n]||0}</small></button>`).join('')||'<span class="q">Aucun prénom.</span>'}</div></div></div>
+ <div class="sec"><h3>Tirage</h3><div class="act" style="margin-top:.3rem"><span>Élèves par tirage de groupe</span><button class="mini" id="tGnM">−</button><b class="gnv">${GN}</b><button class="mini" id="tGnP">+</button><span style="flex:1"></span><button id="tWheel" style="background:var(--orange);color:#fff">🎡 Roue · <span class="tpKey">${esc(curKey())}</span></button><button id="tGroup" style="background:var(--navy);color:#fff">👥 Groupe · <span class="tpKey">${esc(curKey())}</span></button></div><div class="act"><span>Groupes de révision (une question de Q13 à Q18 par élève)</span><span style="flex:1"></span><button id="tRev" style="background:var(--green);color:#fff">🎲 Un groupe de révision</button><button id="tRevAll" style="background:#e7ecf8;color:var(--navy)">👥 Toute la classe en groupes</button></div></div>
+ <div class="sec"><h3>Réglages</h3><label style="display:flex;gap:.6rem;align-items:center;font-weight:700"><input type="checkbox" id="tMode" style="width:auto" ${TCH()?'checked':''}> Afficher les compteurs de votes (+ et −) sur les slides de main levée</label><div class="act"><button id="tReset" style="background:#e7ecf8;color:var(--navy)">Remettre les passages à zéro</button><button id="tVotes" style="background:#e7ecf8;color:var(--navy)">Remettre les votes à zéro</button></div><p class="q" style="margin-top:.7rem">Raccourcis : ← → slides · D roue · G groupe · V groupe de révision · T cockpit · K carnet · R révéler · F plein écran · M son · Tab menu</p></div></div>`}
+function openTp(){const n=$('#tp');n.innerHTML=tpHTML();n.classList.add('on');
+ $('#tpClose').onclick=closeTp;$('#tpPrev').onclick=()=>go(-1);$('#tpNext').onclick=()=>go(1);
+ $('#tMode').onchange=e=>{store.set('tmode',e.target.checked);toast(e.target.checked?'Compteurs de votes affichés':'Compteurs de votes masqués')};
+ $('#tSave').onclick=()=>{T.names=[...new Set($('#tNames').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];T.off=T.off.filter(x=>T.names.indexOf(x)>-1);saveT();openTp();toast(T.names.length+' prénoms enregistrés dans ce navigateur')};
+ $('#tWipe').onclick=function(){if(!this.dataset.arm){this.dataset.arm=1;this.textContent='Confirmer ?';setTimeout(()=>{if(this.isConnected){delete this.dataset.arm;this.textContent='Tout effacer'}},4000);return}T={names:[],off:[],count:{}};picked={};storeT.del('teacher');store.del('votes');segCounts={};openTp();toast('Tout est effacé')};
+ $('#tReset').onclick=()=>{T.count={};picked={};saveT();openTp();toast('Passages remis à zéro')};
+ $('#tVotes').onclick=()=>{segCounts={};store.del('votes');toast('Votes remis à zéro')};
+ $('#tGnM').onclick=()=>setGN(GN-1);$('#tGnP').onclick=()=>setGN(GN+1);
+ $('#tWheel').onclick=()=>{SND.C();if(!(S[cur].q&&S[cur].q.bonus))openWheel(curKey());else toast('Bonus : hors tirage')};
+ $('#tRev').onclick=()=>{SND.C();openRev('REVGRP')};$('#tRevAll').onclick=()=>{SND.C();openRevAll('REVGRP')};
+ $('#tGroup').onclick=()=>{SND.C();if(!(S[cur].q&&S[cur].q.bonus))openGroup(curKey());else toast('Bonus : hors tirage')};
+ n.querySelectorAll('[data-pres]').forEach(b=>b.onclick=()=>{const x=b.dataset.pres,i=T.off.indexOf(x);if(i>-1)T.off.splice(i,1);else T.off.push(x);saveT();openTp()})}
+function closeTp(){$('#tp').classList.remove('on');if(document.activeElement)document.activeElement.blur();render()}
+$('#tpTab').onclick=()=>{tpOpen()?closeTp():openTp()};
+let lp=null;
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#slide .logo'))return;lp=setTimeout(()=>{lp=null;openTp()},800)});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>{if(lp){clearTimeout(lp);lp=null}}));
+
+document.addEventListener('keydown',e=>{
+ const k=e.key,kl=k.toLowerCase();
+ if(whOpen()){if(k==='Escape')closeWh();else if(k==='Enter'||k===' '){e.preventDefault();$('#whR').click()}return}
+ if(k==='Escape'&&tpOpen()){closeTp();return}
+ if(k==='Escape'&&nbOpen()){closeNb();return}
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if(nbOpen()){if(kl==='k')closeNb();return}
+ if(tpOpen()){if(kl==='t'){closeTp();return}if(!/^(ArrowRight|ArrowLeft|PageUp|PageDown)$/.test(k))return}
+ if($('#nav').style.display==='flex'){if(k==='Escape'||k==='Tab'){e.preventDefault();closeNav();return}}
+ if(/^[0-9]$/.test(k)){jbuf=(jbuf+k).slice(-3);jshow();clearTimeout(jT);jT=setTimeout(()=>{jbuf='';jshow()},4000);return}
+ if(k==='Enter'&&jbuf){e.preventDefault();const n=+jbuf;jbuf='';jshow();closeNav();jump(n-1);return}
+ if(k==='Backspace'&&jbuf){jbuf=jbuf.slice(0,-1);jshow();return}
+ if(k==='Tab'){e.preventDefault();openNav();return}
+ if(k==='Home'){e.preventDefault();jump(0);return}
+ if(k==='End'){e.preventDefault();jump(S.length-1);return}
+ if(e.shiftKey&&k==='ArrowRight'){e.preventDefault();skip(1);return}
+ if(e.shiftKey&&k==='ArrowLeft'){e.preventDefault();skip(-1);return}
+ if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(1)}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(-1)}
+ else if(kl==='r'){const b=document.querySelector('#slide [data-rev]');if(b)b.click()}
+ else if(kl==='f')$('#full').click();
+ else if(kl==='m')$('#bSnd').click();
+ else if(kl==='k')openNb();
+ else if(kl==='t')openTp();
+ else if((kl==='d'||kl==='g')&&!(S[cur].q&&S[cur].q.bonus)){SND.C();kl==='d'?openWheel(curKey()):openGroup(curKey())}
+ else if(kl==='v'){SND.C();openRev(curKey())}
+});
+
+/* protection anti copier-coller (sauf boutons « copier » et panneau enseignant) */
+['contextmenu','copy','cut','paste','dragstart','drop'].forEach(ev=>document.addEventListener(ev,e=>{if(allowCopy||(e.target.closest&&e.target.closest('#tp')))return;e.preventDefault()},true));
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('#tp'))return;const k=(e.key||'').toLowerCase();if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&['c','v','x','a','s','u','p'].includes(k))||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].includes(k))){e.preventDefault();e.stopPropagation()}},true);
+
+try{const p=+store.get('pos',0);if(p>0&&p<S.length)cur=p}catch(e){}
+render();
+</script>
+
+<style id="eleve-css">
+html,body{height:auto !important;overflow:auto !important}
+body{background:#0f1b33}
+#stage{position:static !important;display:flex;flex-direction:column;gap:28px;align-items:center;padding:32px 0 60px}
+#stage .slide{position:relative !important;flex:none;margin:0 auto;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+#ctl,#nav,#nb,#tp,#wh,#whG,#whRv,#whN,#pdfz,#cd,#toast,#tpTab{display:none !important}
+.btnrow,.qd-btns,.ckb,.qd-top .pl{display:none !important}
+.eleve-note{color:#8fa1c7;font:500 14px/1.4 system-ui;text-align:center;padding:0 16px}
+</style>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){
+ try{
+  var stage=document.getElementById('stage');
+  stage.innerHTML='';
+  var note=document.createElement('div');note.className='eleve-note';
+  note.textContent='Version élève · révision Bloc 1 · les réponses et corrections sont déroulées slide par slide';
+  stage.appendChild(note);
+  S.forEach(function(s){
+   if(s.id==='copie')return;
+   var d=document.createElement('div');
+   d.className='slide '+(s.q?'qd':(s.cls||''));
+   d.innerHTML=typo(s.q?qHTML(s):s.html());
+   stage.appendChild(d);
+  });
+  document.title=document.title+' · version élève';
+ }catch(e){document.title='ERR '+e.message}
+},60)});
+</script>
+</body>
+</html>
