@@ -250,6 +250,7 @@ html,body{margin:0;height:100%;background:#050b1c;font-family:system-ui,-apple-s
 body,#stage,#ctl{-webkit-user-select:none;user-select:none}
 input,textarea,select{-webkit-user-select:text;user-select:text}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
 <div id="stage"><div class="slide" id="slide"></div></div>
@@ -520,12 +521,31 @@ function openNb(sec){const n=$('#nb');n.innerHTML=typo(nbHTML());n.style.display
 function closeNb(){nbSave();$('#nb').style.display='none';if(document.activeElement)document.activeElement.blur()}
 $('#bNb').onclick=()=>openNb();
 function nbxText(d){return NBX.title+'\n'+NBX.fields.map(f=>f[1]+' : '+(d[f[0]]||'')).join('\n')}
-function nbText(){const d=$('#nb').style.display==='block'?nbSave():nbData();
+function nbDl(t,name){try{const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(u)},800)}catch(e){}}
+function pdfSafe(s){return String(s).replace(/[  ]/g,' ').replace(/✓/g,'OK').replace(/✗/g,'X').replace(/→/g,'->').replace(/[^\x09\x20-\x7E\xA0-\xFFŒœŠšŸŽžƒˆ˜–—‘’‚“”„†‡•…‰‹›€]/g,'')}
+function txtDoc(L){
+ const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+ const M=14,W=210-2*M;let y=16;
+ const ensure=h=>{if(y+h>282){doc.addPage();y=18}};
+ doc.setFillColor(16,32,74);doc.rect(M,y-6,W,12,'F');
+ doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(14);
+ doc.text(doc.splitTextToSize(pdfSafe(L[0]||''),W-6),M+3,y+2);y+=16;
+ doc.setFontSize(10.5);
+ const HDR=/^[A-ZÀ-Þ0-9][A-ZÀ-Þ0-9 ·&'(),\/-]{4,}$/;
+ L.slice(1).forEach(x=>{
+  if(!x||!x.trim()){y+=4;return}
+  if(HDR.test(x.trim())){ensure(12);y+=3;doc.setFont('helvetica','bold');doc.setTextColor(242,106,27);
+   doc.text(pdfSafe(x.trim()),M,y);doc.setDrawColor(242,106,27);doc.line(M,y+1.4,M+W,y+1.4);y+=7.4;return}
+  doc.setFont('helvetica','normal');doc.setTextColor(17,17,17);
+  const ls=doc.splitTextToSize(pdfSafe(x),W);
+  ensure(ls.length*4.6+1);
+  doc.text(ls,M,y);y+=ls.length*4.6+0.6});
+ return doc}
+(function(){['nbPdf','nbPdf2'].forEach(id=>{const p=document.getElementById(id);if(!p)return;const b=document.createElement('button');b.id=id+'Txt';b.textContent='Télécharger (.txt)';b.style.cssText='background:#fff;color:var(--navy)';p.parentNode.insertBefore(b,p.nextSibling);b.onclick=()=>nbDl(nbText(),'carnet-revision-bloc1-plan-strategique.txt')})})();function nbText(){const d=$('#nb').style.display==='block'?nbSave():nbData();
  return ['CMDE · Révision Bloc 1 · Plan stratégique · Mon carnet',(d.P?'Prénom : '+d.P:'')+(d.G?' · Groupe '+d.G:''),''].concat(Q.map(q=>q.k+' ('+q.lvl+'). '+q.t+'\nMa réponse : '+(d[q.k]||'')+'\n'),[nbxText(d)]).join('\n').trim()}
 function copyAll(){copyText(nbText(),'Carnet copié : colle-le sur Boostcamp');confetti()}
-function nbPdf(){const d=nbSave();const z=$('#pdfz');z.innerHTML=`<h1>CMDE · Révision Bloc 1 · Plan stratégique · Carnet</h1><p>${esc(d.P||'')}${d.G?' · Groupe '+esc(d.G):''} · ${new Date().toLocaleDateString('fr-FR')}</p>`+Q.map(q=>`<h3>${q.k} · ${esc(q.lvl)}</h3><p><b>${esc(q.t)}</b></p><p>${esc(d[q.k]||'·')}</p>`).join('')+`<h3>${esc(NBX.title)}</h3>`+NBX.fields.map(f=>`<p><b>${esc(f[1])}</b> : ${esc(d[f[0]]||'·')}</p>`).join('');
- const run=()=>window.html2pdf().set({margin:10,filename:'carnet-revision-bloc1-plan-strategique.pdf',html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4'}}).from(z).save();
- if(window.html2pdf)return run();toast('Préparation du PDF…');const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=run;s.onerror=()=>toast('PDF indisponible hors connexion : utilise « Copier tout »','#d93838');document.head.appendChild(s)}
+function nbText(){const d=nbSave();const z=$('#pdfz');z.innerHTML=`<h1>CMDE · Révision Bloc 1 · Plan stratégique · Carnet</h1><p>${esc(d.P||'')}${d.G?' · Groupe '+esc(d.G):''} · ${new Date().toLocaleDateString('fr-FR')}</p>`+Q.map(q=>`<h3>${q.k} · ${esc(q.lvl)}</h3><p><b>${esc(q.t)}</b></p><p>${esc(d[q.k]||'·')}</p>`).join('')+`<h3>${esc(NBX.title)}</h3>`+NBX.fields.map(f=>`<p><b>${esc(f[1])}</b> : ${esc(d[f[0]]||'·')}</p>`).join('');return z.innerText}
+function nbPdf(){if(window.jspdf&&window.jspdf.jsPDF){try{txtDoc(nbText().split('\n')).save('carnet-revision-bloc1-plan-strategique.pdf')}catch(e){toast('PDF indisponible : utilise « Copier tout »','#d93838')}}else toast('PDF indisponible hors connexion : utilise « Copier tout »','#d93838')}
 
 /* ---------- cockpit prof : prénoms stockés uniquement dans ce navigateur ---------- */
 function tpHTML(){const p=present();
@@ -582,8 +602,8 @@ document.addEventListener('keydown',e=>{
 });
 
 /* protection anti copier-coller (sauf boutons « copier » et panneau enseignant) */
-['contextmenu','copy','cut','paste','dragstart','drop'].forEach(ev=>document.addEventListener(ev,e=>{if(allowCopy||(e.target.closest&&e.target.closest('#tp')))return;e.preventDefault()},true));
-document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('#tp'))return;const k=(e.key||'').toLowerCase();if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&['c','v','x','a','s','u','p'].includes(k))||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].includes(k))){e.preventDefault();e.stopPropagation()}},true);
+
+;
 
 try{const p=+store.get('pos',0);if(p>0&&p<S.length)cur=p}catch(e){}
 render();
